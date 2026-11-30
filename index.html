@@ -780,7 +780,7 @@ const SENT0=[{"date": "2026-11-25", "id": "RO-01", "name": "Quantic", "city": "B
 const COMMONS={'DE-05':'Hafenklang','DE-03':'Cassiopeia (Berlin)','DE-06':'Backstage Club (Munich)','PL-05':'B90 (club)','PL-01':'Proxima club','PL-03':'Hybrydy club'};
 
 {
-const BUILT='Updated 30 Nov 2026 04:32 (Tbilisi)';const SHEET='182Hj8IScJ6VgfnCQl76GRxLvB0Q66_3zAz_uOz6TxB4';
+const BUILT='Updated 30 Nov 2026 08:32 (Tbilisi)';const SHEET='182Hj8IScJ6VgfnCQl76GRxLvB0Q66_3zAz_uOz6TxB4';
 const R=Math.PI/180,P=([lo,la])=>[lo*10,-Math.log(Math.tan(Math.PI/4+la*R/2))/R*10];
 const svg=document.getElementById('map');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -788,7 +788,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:(/^http:\/\//.test(u||'')?u.replace
 const hm=s=>{const m=Math.round(s/60);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
 const arrive=s=>{const m=600+Math.round(s/60)+(s>7200?30:0);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const slug=n=>String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'');
-let cur=null,route=null,vb=null,anim=null,tgt=null,selV=null,SENT=SENT0.slice(),live='Updated 30 Nov 2026 04:32 (Tbilisi)';
+let cur=null,route=null,vb=null,anim=null,tgt=null,selV=null,SENT=SENT0.slice(),live='Updated 30 Nov 2026 08:32 (Tbilisi)';
 const GEONAME={'Türkiye':'Turkey','Czech Republic':'Czechia','United Kingdom':'United Kingdom','Bosnia and Herzegovina':'Bosnia and Herz.','North Macedonia':'Macedonia'};
 
 const LMAP=window.L?(()=>{svg.style.display='none';document.querySelector('.hint').style.display='none';document.getElementById('zin').style.display='none';document.getElementById('zout').style.display='none';
