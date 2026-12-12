@@ -49,17 +49,25 @@ td.p{white-space:nowrap;text-align:right;font-weight:600}td.r{white-space:nowrap
 .empty{font-size:14px;padding:10px 12px;border-radius:8px;background:var(--land);margin-top:10px}
 .ven{display:flex;flex-wrap:wrap;gap:6px}
 .vcard{all:unset;display:block;width:100%;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-top:10px;font-size:14px}
+.vcard.pos{border-color:#8b3fd9;background:color-mix(in srgb,#8b3fd9 13%,var(--panel));box-shadow:inset 4px 0 0 #8b3fd9}
+#hov{position:fixed;z-index:2000;max-width:360px;background:var(--panel);color:var(--ink);border:1px solid #8b3fd9;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.35);pointer-events:none;display:none}
+#hov h4,.htip h4{margin:0 0 6px;font:600 17px 'Barlow Condensed',sans-serif}
+.hrow{border-top:1px solid var(--line);padding:6px 0}.hrow:first-of-type{border-top:0}
+.hrow b{font-weight:600}.hrow .s{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;color:#fff;background:#3b74c4;margin-left:6px}
+.hrow .s.positive{background:#8b3fd9}.hrow .s.replied{background:#c58a10}.hrow .s.off{background:#888}
+.hrow p{margin:3px 0 0}.hrow small{color:var(--mute)}
+.leaflet-tooltip.htip{max-width:340px;white-space:normal;font:13px/1.45 Barlow,sans-serif;border:1px solid #8b3fd9;border-radius:10px;padding:10px 12px}
 .vcard[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
 .vcard b{font:600 18px 'Barlow Condensed',sans-serif}.vcard .m{color:var(--mute)}.vcard dl{display:grid;grid-template-columns:5.5em 1fr;gap:2px 8px;margin:8px 0 0}.vcard dt{color:var(--mute)}.vcard dd{margin:0;overflow-wrap:anywhere}
 .vcard a{color:inherit}.conf{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--land);white-space:nowrap;margin-left:6px}
 .vn{display:block;font-size:13px;color:var(--mute)}
-.st{font-size:12px;padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap;color:#fff}.st.sent{background:var(--blue)}.st.replied{background:#c58a10}.st.positive{background:#22b14c}.st.off{background:var(--mute)}
+.st{font-size:12px;padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap;color:#fff}.st.sent{background:var(--blue)}.st.replied{background:#c58a10}.st.positive{background:#8b3fd9}.st.off{background:var(--mute)}
 .stats{font-size:14px;line-height:1.6;margin:14px 0 6px;padding:10px 12px;border-radius:8px;background:var(--land)}.live{font-size:12px;color:var(--mute)}
 .pin{cursor:pointer}
 #map{cursor:grab;touch-action:none}
 #lmap{position:absolute;inset:0;display:none;background:var(--sea)}#lmap.on{display:block}
 .vpin{background:none;border:0}.vpin i{display:block;width:100%;height:100%;background:#fff;border:2px solid #222;transform:rotate(45deg);border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.vpin.sent i{background:#3b74c4}.vpin.replied i{background:#e0a21b}.vpin.positive i{background:#22b14c;border-color:#fff;border-radius:50%;transform:none;box-shadow:0 0 0 3px rgba(34,177,76,.35),0 1px 4px rgba(0,0,0,.4)}.vpin.off i{background:#999}.vpin.sel i{background:#d23a2a;border-color:#fff}
+.vpin.sent i{background:#3b74c4}.vpin.replied i{background:#e0a21b}.vpin.positive i{background:#8b3fd9;border-color:#fff;box-shadow:0 0 0 3px rgba(139,63,217,.4),0 1px 4px rgba(0,0,0,.4)}.vpin.off i{background:#999}.vpin.sel i{background:#d23a2a;border-color:#fff}
 .kmlbl{font:700 12px Barlow,sans-serif;color:#d23a2a;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .apt{border:2px solid #333;background:#fff;border-radius:2px}
 .leaflet-tooltip.clbl{font:600 13px Barlow,sans-serif;background:rgba(255,255,255,.9);border:0;box-shadow:none;padding:1px 5px}
@@ -87,7 +95,7 @@ td.p{white-space:nowrap;text-align:right;font-weight:600}td.r{white-space:nowrap
 </style></head><body>
 <div class="app">
 <aside class="nav"><div class="brand"><h1>UMBRI tour</h1><p class="sub">2027 · 3 nights in one region</p></div><div class="stats" id="stats"></div><div id="nav" style="display:contents"></div>
-<div class="legend"><span><i></i>Tour route (by road)</span><span><i class="f"></i>Flight from Georgia</span><span>◇ Venue · <span style="color:var(--blue)">◆</span> emailed · <span style="color:#e0a21b">◆</span> replied · <span style="color:#22b14c">●</span> positive</span><span>Leg colour: green ≤ 200 km, amber over 200 km</span></div></aside>
+<div class="legend"><span><i></i>Tour route (by road)</span><span><i class="f"></i>Flight from Georgia</span><span>◇ Venue · <span style="color:var(--blue)">◆</span> emailed · <span style="color:#e0a21b">◆</span> replied · <span style="color:#8b3fd9">◆</span> positive</span><span>Leg colour: green ≤ 200 km, amber over 200 km</span></div></aside>
 <main class="mapwrap"><div class="maptitle" id="mt"></div><div id="lmap"></div><svg id="map" role="img" aria-label="Map of the selected tour region"></svg><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show the whole route">⟲</button></div><div class="hint">Scroll or pinch to zoom · drag to move</div></main>
 <div class="panel" id="panel"></div>
 </div>
@@ -145,7 +153,7 @@ function lDraw(){markers={};const {g}=LMAP;g.clearLayers();const c=COUNTRIES[cur
  const cs=c?new Set([...c.cities,'rustavi']):new Set(['rustavi']);
  cs.forEach(k=>{const C=CITIES[k],on=rt&&rt.stops.includes(k);L.circleMarker(ll(C.ll),{radius:on?7:4,color:'#fff',weight:2,fillColor:C.home?'#222':on?'#d23a2a':'#888',fillOpacity:1}).bindTooltip(C.n+(C.home?' (home)':''),{permanent:!!(on||C.home),direction:'right',className:'clbl',offset:[8,0]}).addTo(g)});
  if(c)Object.entries(AIRPORTS).forEach(([k,A])=>L.marker(ll(A.ll),{icon:L.divIcon({className:'apt',iconSize:[10,10]})}).bindTooltip(k+' · '+A.n+' airport').addTo(g));
- pinned().forEach(v=>{const st=vStatus(v),sel=v.id===selV;const mk=L.marker([v.lat,v.lng],{zIndexOffset:sel?1000:100,icon:L.divIcon({className:'vpin '+st+(sel?' sel':''),html:'<i></i>',iconSize:sel?[18,18]:[14,14]})}).bindTooltip(`${esc(v.name)} · ${esc(v.city)}`,{direction:'top',offset:[0,-8]}).bindPopup(()=>popupEl(v),{maxWidth:330,minWidth:300,autoPanPadding:[30,30]}).on('click',()=>{const k=keyOf(v.country);selV=v.id;if(cur!==k&&cur!=='sent'){openPop=v.id;location.hash=k}else{document.querySelectorAll('.vcard').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===selV));const el=document.querySelector(`.vcard[data-v="${CSS.escape(v.id)}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})}});mk.addTo(g);markers[v.id]=mk});
+ pinned().forEach(v=>{const st=vStatus(v),sel=v.id===selV;const mk=L.marker([v.lat,v.lng],{zIndexOffset:sel?1000:100,icon:L.divIcon({className:'vpin '+st+(sel?' sel':''),html:'<i></i>',iconSize:sel?[18,18]:[14,14]})}).bindTooltip(hist(v)||`${esc(v.name)} · ${esc(v.city)}`,hist(v)?{direction:'top',offset:[0,-8],className:'htip'}:{direction:'top',offset:[0,-8]}).bindPopup(()=>popupEl(v),{maxWidth:330,minWidth:300,autoPanPadding:[30,30]}).on('click',()=>{const k=keyOf(v.country);selV=v.id;if(cur!==k&&cur!=='sent'){openPop=v.id;location.hash=k}else{document.querySelectorAll('.vcard').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===selV));const el=document.querySelector(`.vcard[data-v="${CSS.escape(v.id)}"]`);el&&el.scrollIntoView({block:'center',behavior:'smooth'})}});mk.addTo(g);markers[v.id]=mk});
  if(openPop&&markers[openPop]){const id=openPop;openPop=null;setTimeout(()=>markers[id]&&markers[id].openPopup(),700)}
  document.getElementById('mt').textContent=c?(c.name+(rt?' · '+rt.name:' · all venues')):'All venues · emails sent'}
 const land=GEO.map(c=>`<path class="c" data-n="${esc(c.n)}" d="${c.p.map(r=>'M'+r.map(p=>P(p).map(v=>v.toFixed(1)).join(',')).join('L')+'Z').join('')}"/>`).join('');
@@ -153,6 +161,9 @@ const nav=document.getElementById('nav');
 const keyOf=name=>{for(const [k,c] of Object.entries(COUNTRIES))if(c.name===name)return k;return slug(name)};
 function ensureCountries(){for(const v of VENUES){if(!v.country)continue;const k=keyOf(v.country);if(!COUNTRIES[k])COUNTRIES[k]={name:v.country,geo:GEONAME[v.country]||v.country,box:null,cities:[],flights:[],routes:[],flags:[],dyn:1}}}
 const sentAll=v=>SENT.filter(s=>(s.id&&s.id===v.id)||(s.email&&v.email&&s.email.toLowerCase()===v.email.toLowerCase()));
+function hist(v){const L=sentAll(v).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(!L.length)return '';
+ const cls=t=>/positive/i.test(t)?'positive':/repl/i.test(t)?'replied':/bounc|declin/i.test(t)?'off':'';
+ return `<h4>${esc(v.name)} · email history</h4>`+L.map(s=>`<div class="hrow"><b>${esc(s.date||'?')}</b> sent to ${esc(s.email||v.email||'')}<span class="s ${cls(s.status)}">${esc(s.status||'sent')}</span>${s.reply?`<br><small>Reply ${esc(s.reply)}</small>`:''}${s.summary?`<p>${esc(s.summary)}</p>`:''}${s.follow?`<small>Follow-up due ${esc(s.follow)}</small>`:''}</div>`).join('')}
 const sentFor=v=>{const L=sentAll(v);return L.find(s=>/positive/i.test(s.status))||L.find(s=>/repl/i.test(s.status))||L[L.length-1]};
 const vStatus=v=>{const L=sentAll(v),vs=(v.status||'').toLowerCase(),T=L.map(s=>(s.status||'').toLowerCase());if(vs.includes('positive')||T.some(t=>t.includes('positive')))return 'positive';if(T.some(t=>t.includes('repl')))return 'replied';if(T.some(t=>t==='sent'||t.includes('auto')||t.includes('follow')))return 'sent';return (L.length||vs.includes('bounc')||vs.includes('declin'))?'off':'todo'};
 const vIn=city=>VENUES.filter(v=>v.city===city);
@@ -169,7 +180,7 @@ const rbox=rt=>boxOf(rt.stops.map(s=>CITIES[s].ll));
 const pinned=()=>VENUES.filter(v=>isFinite(v.lat)&&isFinite(v.lng)&&v.lat&&v.lng);
 const cbox=c=>{const L=pinned().filter(v=>v.country===c.name).map(v=>[v.lng,v.lat]);return L.length?boxOf(L):(c.box||[-10,35,45,66])};
 function fit(box){if(LMAP)return box;const [a,b]=P([box[0],box[3]]),[c,d]=P([box[2],box[1]]);const W=svg.clientWidth||800,H=svg.clientHeight||600;let w=c-a,h=d-b;const r=W/H;if(w/h<r){const nw=h*r;return [a-(nw-w)/2,b,nw,h]}const nh=w/r;return [a,b-(nh-h)/2,w,nh]}
-const FILL={todo:'var(--panel)',sent:'var(--blue)',replied:'#e0a21b',positive:'#22b14c',off:'var(--mute)'};
+const FILL={todo:'var(--panel)',sent:'var(--blue)',replied:'#e0a21b',positive:'#8b3fd9',off:'var(--mute)'};
 function draw(){if(LMAP)return lDraw();const c=COUNTRIES[cur];const z=tgt[2]/(svg.clientWidth||800);const fs=13*z,r=4*z;
  const rt=c&&c.routes.length?(c.routes.find(x=>x.id===route)||c.routes[0]):null;
  const stops=rt?rt.stops.map(s=>P(CITIES[s].ll)):[];
@@ -193,7 +204,7 @@ const vn=s=>{const L=vIn(CITIES[s].n);return `<span class="vn">${L.length?L.map(
 const BADGE={todo:'',sent:'<span class="st sent">Email sent</span>',replied:'<span class="st replied">Replied</span>',positive:'<span class="st positive">Positive reply</span>',off:'<span class="st off">Bounced / declined</span>'};
 function vcard(v){const row=(k,val,link)=>{if(!val)return '';if(link){const u=safeUrl(val);return u?`<dt>${k}</dt><dd><a href="${esc(u)}">${esc(val.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></dd>`:''}return `<dt>${k}</dt><dd>${esc(val)}</dd>`};
  const s=sentFor(v);
- return `<button class="vcard" data-v="${esc(v.id)}" aria-pressed="${v.id===selV}"><b>${esc(v.name)}</b>${BADGE[vStatus(v)]}<span class="conf">${esc((v.conf||'').split(' ')[0]||'?')} contact</span><div class="m">${esc(v.city)} · ${esc(v.cap||'capacity unknown')}</div><dl>${row('Email',v.email)}${row('Phone',v.phone)}${row('Contact',v.contact)}${s?row('Sent',s.date+(s.summary?' · '+s.summary:'')):''}${row('Played',v.fit)}${row('Address',v.address)}${row('Website',v.web,1)}${row('Social',v.social,1)}${row('Photos',v.photos,1)}</dl></button>`}
+ return `<button class="vcard${vStatus(v)==='positive'?' pos':''}" data-v="${esc(v.id)}" aria-pressed="${v.id===selV}"><b>${esc(v.name)}</b>${BADGE[vStatus(v)]}<span class="conf">${esc((v.conf||'').split(' ')[0]||'?')} contact</span><div class="m">${esc(v.city)} · ${esc(v.cap||'capacity unknown')}</div><dl>${row('Email',v.email)}${row('Phone',v.phone)}${row('Contact',v.contact)}${s?row('Sent',s.date+(s.summary?' · '+s.summary:'')):''}${row('Played',v.fit)}${row('Address',v.address)}${row('Website',v.web,1)}${row('Social',v.social,1)}${row('Photos',v.photos,1)}</dl></button>`}
 function bindCards(fallbackBox){document.querySelectorAll('.vcard').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('a'))return;selV=selV===b.dataset.v?null:b.dataset.v;const v=VENUES.find(x=>x.id===selV);document.querySelectorAll('.vcard').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===selV));if(LMAP&&v&&v.lat){LMAP.m.flyTo([v.lat,v.lng],14,{duration:.7})}else setVB(fit(v&&v.lat?[v.lng-1.6,v.lat-1,v.lng+1.6,v.lat+1]:fallbackBox()));draw()}))}
 function renderSent(){const panel=document.getElementById('panel');const by={};SENT.forEach(s=>{(by[s.country||'Other']??=[]).push(s)});
  panel.innerHTML=`<section><h2>Emails sent</h2><p class="lead">${SENT.length} emails from umbriofficial@gmail.com, with a copy to Besik. Blue pins on the map were emailed, green ones replied.</p></section>
@@ -261,5 +272,12 @@ const stamp=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digi
  const onErr=ev=>{if(ev&&ev.type==='error'){live='Live update failed · showing last data';renderNav()}};
  try{mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET,range:'Venues!A1:S3000'},ev=>{onErr(ev);const rows=ev&&ev.type==='data'&&rowsOf(ev);if(rows&&rows.length>1){VENUES=toVenues(rows);live='Live from Google Sheet · updated '+stamp();ensureCountries();const hk=location.hash.slice(1);if(COUNTRIES[hk]&&cur!==hk){cur=hk;route=null;render()}else{if(cur!=='sent'&&!COUNTRIES[cur])cur='romania';render(true)}}},opts);
   mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET,range:'Sent!A1:L3000'},ev=>{onErr(ev);const rows=ev&&ev.type==='data'&&rowsOf(ev);if(rows){SENT=toSent(rows);render(true)}},opts)}catch(e){live='Live data not available · showing saved copy';renderNav()}})();
+{const H=document.body.appendChild(Object.assign(document.createElement('div'),{id:'hov'}));H.setAttribute('role','tooltip');let on=null;
+const place=(el,e)=>{const r=el.getBoundingClientRect(),w=H.offsetWidth,h=H.offsetHeight,W=innerWidth,Hh=innerHeight;let x=r.right+10;if(x+w>W-8)x=Math.max(8,r.left-w-10);if(x<8)x=8;let y=Math.min(Math.max(8,r.top),Hh-h-8);H.style.left=x+'px';H.style.top=y+'px'};
+document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.vcard');if(c===on)return;on=c;if(!c){H.style.display='none';return}
+ const v=VENUES.find(x=>x.id===c.dataset.v);const h=v&&hist(v);if(!h){H.style.display='none';return}H.innerHTML=h;H.style.display='block';place(c,e)});
+document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.vcard');if(!c)return;const v=VENUES.find(x=>x.id===c.dataset.v);const h=v&&hist(v);if(!h)return;H.innerHTML=h;H.style.display='block';on=c;place(c)});
+document.addEventListener('focusout',()=>{H.style.display='none';on=null});
+addEventListener('scroll',()=>{H.style.display='none';on=null},true);}
 }
 </script></body></html>
