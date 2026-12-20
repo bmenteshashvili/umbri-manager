@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rewrite src/data.js VENUES and SENT0 from Google Sheet exports.
-Usage: python3 sync.py venues.json sent.json   (each = get_values output {"values":[...]})"""
+Usage: python3 sync.py promoters.json sent.json   (tabs 'Promoter map' and 'Promoter sent')
+       python3 sync.py promoters.json sent.json   (each = get_values output {"values":[...]})"""
 import json, re, sys, pathlib
 root = pathlib.Path(__file__).parent
 def load(p):
